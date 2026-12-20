@@ -92,4 +92,87 @@
     </div>
 </section>
 
+<div class="lp-modal" id="how-it-works-modal" hidden>
+    <div class="lp-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="how-it-works-title">
+        <button type="button" class="lp-modal-close" aria-label="Close" data-modal-close>&times;</button>
+
+        <h2 class="lp-modal-title" id="how-it-works-title">How Spendly works</h2>
+        <p class="lp-modal-intro">Get from scattered receipts to a clear picture of your spending in four simple steps.</p>
+
+        <ol class="lp-steps">
+            <li class="lp-step">
+                <span class="lp-step-num">1</span>
+                <div>
+                    <h3 class="lp-step-title">Create your free account</h3>
+                    <p class="lp-step-body">Sign up with just your email. No credit card, no setup fees.</p>
+                </div>
+            </li>
+            <li class="lp-step">
+                <span class="lp-step-num">2</span>
+                <div>
+                    <h3 class="lp-step-title">Log your expenses</h3>
+                    <p class="lp-step-body">Add an amount, category, date and a short note. It takes seconds.</p>
+                </div>
+            </li>
+            <li class="lp-step">
+                <span class="lp-step-num">3</span>
+                <div>
+                    <h3 class="lp-step-title">See where your money goes</h3>
+                    <p class="lp-step-body">Category breakdowns and monthly totals show your spending patterns at a glance.</p>
+                </div>
+            </li>
+            <li class="lp-step">
+                <span class="lp-step-num">4</span>
+                <div>
+                    <h3 class="lp-step-title">Stay on budget</h3>
+                    <p class="lp-step-body">Filter by any time period and track how much budget you have left.</p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="lp-modal-actions">
+            <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+            <button type="button" class="btn-ghost lp-modal-dismiss" data-modal-close>Maybe later</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal = document.getElementById('how-it-works-modal');
+    var trigger = document.getElementById('how-it-works-btn');
+    if (!modal || !trigger) return;
+
+    var lastFocused = null;
+
+    function openModal() {
+        lastFocused = document.activeElement;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        modal.querySelector('.lp-modal-close').focus();
+        document.addEventListener('keydown', onKeydown);
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        document.removeEventListener('keydown', onKeydown);
+        if (lastFocused) lastFocused.focus();
+    }
+
+    function onKeydown(e) {
+        if (e.key === 'Escape') closeModal();
+    }
+
+    trigger.addEventListener('click', openModal);
+
+    modal.addEventListener('click', function (e) {
+        // Click on the backdrop (outside the dialog) or on a close control
+        if (e.target === modal || e.target.closest('[data-modal-close]')) closeModal();
+    });
+})();
+</script>
 {% endblock %}
